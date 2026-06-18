@@ -1,0 +1,240 @@
+.site-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 20;
+  background: rgba(5, 31, 32, 0.78);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+}
+
+.site-header--home {
+  position: relative;
+  top: auto;
+}
+
+.site-header--home.is-after-hero {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  background: rgba(5, 31, 32, 0.84);
+  border-bottom: 1px solid rgba(218, 241, 222, 0.14);
+  backdrop-filter: blur(18px);
+  animation: header-drop 0.24s ease;
+}
+
+@keyframes header-drop {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  min-height: 82px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-dark);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.brand-mark--book {
+  position: relative;
+}
+
+.brand-mark--book::before {
+  content: "";
+  width: 15px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-radius: 3px 5px 5px 3px;
+  background: rgba(5, 31, 32, 0.08);
+}
+
+.brand-mark--book::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 14px;
+  width: 2px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  font-size: 14px;
+  color: rgba(218, 241, 222, 0.72);
+}
+
+.main-nav a {
+  padding-block: 10px;
+}
+
+.main-nav a:hover,
+.main-nav .is-active {
+  color: var(--ink);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.search-form,
+.search-form input,
+.footer-form input,
+.login-form input,
+.sort-control select {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(218, 241, 222, 0.08);
+  color: var(--ink);
+  outline: none;
+}
+
+.search-form {
+  position: relative;
+  width: clamp(220px, 24vw, 420px);
+  height: 42px;
+  display: flex;
+  align-items: center;
+  border-color: rgba(218, 241, 222, 0.2);
+  background: rgba(218, 241, 222, 0.07);
+  transition: width 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.search-form:focus-within {
+  width: clamp(260px, 29vw, 500px);
+  border-color: rgba(218, 241, 222, 0.44);
+  background: rgba(218, 241, 222, 0.12);
+}
+
+.search-icon {
+  position: absolute;
+  left: 15px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(218, 241, 222, 0.62);
+  border-radius: 50%;
+}
+
+.search-icon::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  bottom: -5px;
+  width: 7px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(218, 241, 222, 0.62);
+  transform: rotate(45deg);
+}
+
+.search-form input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0 18px 0 40px;
+  font-size: 13px;
+}
+
+.search-form input::placeholder {
+  color: rgba(218, 241, 222, 0.54);
+}
+
+.bag-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 9px 0 13px;
+  background: var(--surface);
+  color: var(--ink-dark);
+  font-weight: 700;
+}
+
+.bag-icon {
+  position: relative;
+  width: 18px;
+  height: 17px;
+  border: 2px solid currentColor;
+  border-radius: 4px 4px 6px 6px;
+}
+
+.bag-icon::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  width: 10px;
+  height: 9px;
+  border: 2px solid currentColor;
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  transform: translateX(-50%);
+}
+
+.bag-button strong {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--surface);
+  font-size: 12px;
+}
+
+.sign-in-button {
+  min-width: 112px;
+  min-height: 42px;
+  padding: 0 20px;
+  border-color: rgba(218, 241, 222, 0.2);
+  background: rgba(218, 241, 222, 0.04);
+  color: var(--surface);
+  font-weight: 750;
+}
+
+.sign-in-button:hover {
+  border-color: rgba(218, 241, 222, 0.42);
+  background: rgba(218, 241, 222, 0.1);
+}
+
+.nav-toggle {
+  display: none;
+}

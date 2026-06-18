@@ -1,0 +1,119 @@
+.catalog-page {
+  padding-top: 136px;
+}
+
+.catalog-title {
+  position: relative;
+  min-height: clamp(300px, 34vw, 430px);
+  overflow: visible;
+  display: grid;
+  align-items: center;
+  padding: clamp(38px, 6vw, 86px) clamp(22px, 4vw, 64px);
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 20% 26%, rgba(218, 241, 222, 0.18), transparent 22rem),
+    radial-gradient(circle at 76% 40%, rgba(11, 125, 79, 0.18), transparent 28rem),
+    linear-gradient(110deg, rgba(218, 241, 222, 0.08), transparent 46%);
+  isolation: isolate;
+}
+
+.catalog-title::before {
+  content: "";
+  position: absolute;
+  inset: 10% -7% 8% 44%;
+  z-index: -1;
+  background:
+    linear-gradient(135deg, rgba(218, 241, 222, 0.18), transparent 42%),
+    linear-gradient(160deg, rgba(11, 125, 79, 0.36), rgba(5, 31, 32, 0.02));
+  clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.catalog-title::after {
+  content: "SHELVES";
+  position: absolute;
+  right: -0.12em;
+  bottom: -0.18em;
+  z-index: -1;
+  color: rgba(218, 241, 222, 0.055);
+  font-size: clamp(100px, 17vw, 250px);
+  font-weight: 900;
+  line-height: 0.82;
+  pointer-events: none;
+}
+
+.catalog-title > div {
+  position: relative;
+  max-width: 920px;
+}
+
+.catalog-title > div::after {
+  content: "";
+  display: block;
+  width: min(52vw, 560px);
+  height: 10px;
+  margin-top: 28px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--surface), rgba(142, 182, 155, 0.2), transparent);
+  box-shadow: 0 0 34px rgba(142, 182, 155, 0.26);
+}
+
+.catalog-title h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin-bottom: 18px;
+  font-size: clamp(52px, 8vw, 112px);
+  line-height: 0.9;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.catalog-title p:not(.eyebrow) {
+  display: inline-flex;
+  position: relative;
+  z-index: 1;
+  padding: 10px 16px;
+  border: 1px solid rgba(218, 241, 222, 0.16);
+  border-radius: 999px;
+  background: rgba(218, 241, 222, 0.08);
+  color: rgba(218, 241, 222, 0.86);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.catalog-results {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100vh;
+  min-height: 720px;
+  padding: 34px 0 28px;
+  overflow: hidden;
+}
+
+.catalog-results .book-grid {
+  align-content: start;
+  gap: 36px 24px;
+  min-height: 0;
+}
+
+.catalog-results .book-card {
+  min-height: 330px;
+  padding-top: 58px;
+}
+
+.catalog-results .book-card__stage,
+.catalog-results .book-card--featured .book-card__stage {
+  width: min(66%, 142px);
+}
+
+.catalog-results .book-card__body,
+.catalog-results .book-card--featured .book-card__body {
+  min-height: 270px;
+  padding: 142px 16px 16px;
+}
+
+.catalog-results .pagination {
+  margin-top: 22px;
+}

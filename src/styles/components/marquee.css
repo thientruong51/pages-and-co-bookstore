@@ -1,0 +1,35 @@
+.marquee-strip {
+  width: 100%;
+  margin: 70px 0;
+  overflow: hidden;
+  transform: rotate(-4deg);
+  background: linear-gradient(90deg, #0c8a58, #235347);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+  contain: paint;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+  will-change: transform;
+}
+
+.marquee-strip span {
+  padding: 14px 28px;
+  color: var(--surface);
+  font-size: clamp(24px, 4vw, 44px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}

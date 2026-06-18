@@ -1,0 +1,127 @@
+.cart-page {
+  padding-top: 136px;
+}
+
+.cart-page h1 {
+  margin-bottom: 4px;
+  font-size: 52px;
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 46px;
+  align-items: start;
+  margin-top: 28px;
+  min-height: 420px;
+}
+
+.cart-item,
+.summary-card {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: rgba(218, 241, 222, 0.08);
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 76px 1fr auto auto;
+  gap: 20px;
+  align-items: center;
+  padding: 18px;
+}
+
+.cart-thumb {
+  width: 70px;
+  height: 96px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--cover-color);
+}
+
+.cart-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item h2 {
+  margin-bottom: 4px;
+  font-size: 18px;
+}
+
+.cart-item p {
+  margin-bottom: 8px;
+  color: rgba(218, 241, 222, 0.68);
+}
+
+.cart-stock {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--surface-strong);
+  font-weight: 800;
+}
+
+.cart-item button {
+  border: 0;
+  background: none;
+  color: var(--surface-strong);
+  cursor: pointer;
+}
+
+.quantity-control {
+  display: inline-grid;
+  grid-template-columns: 34px 34px 34px;
+  align-items: center;
+  justify-items: center;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.quantity-control button {
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.quantity-control button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.line-total {
+  color: var(--surface);
+  font-size: 18px;
+}
+
+.summary-card {
+  padding: 26px;
+}
+
+.summary-card h2 {
+  font-size: 24px;
+}
+
+.summary-card div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+
+.summary-total {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--surface) !important;
+  font-size: 20px;
+}
+
+.summary-total strong {
+  color: var(--surface);
+}
+
+.summary-card p {
+  margin: 16px 0 0;
+  color: rgba(218, 241, 222, 0.68);
+  text-align: center;
+}

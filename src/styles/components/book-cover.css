@@ -1,0 +1,57 @@
+.book-cover {
+  position: relative;
+  aspect-ratio: 0.72;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--cover-color), color-mix(in srgb, var(--cover-color) 68%, white));
+  box-shadow: 0 22px 34px rgba(0, 0, 0, 0.28);
+}
+
+.book-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  gap: 4px;
+  padding: 18px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.book-cover img[hidden] + .cover-fallback {
+  z-index: 2;
+}
+
+.cover-fallback strong {
+  font-size: 17px;
+  line-height: 1.1;
+}
+
+.cover-fallback span {
+  font-size: 12px;
+  font-style: italic;
+}
+
+.book-cover--large {
+  max-width: 340px;
+}
+
+.book-cover--hero {
+  width: min(31vw, 330px);
+  min-width: 240px;
+  border-radius: 20px;
+}
+
+.book-cover--thumb {
+  width: 48px;
+  border-radius: 10px;
+  box-shadow: none;
+}

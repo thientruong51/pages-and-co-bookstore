@@ -1,0 +1,98 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(5, 31, 32, 0.72);
+  backdrop-filter: blur(7px);
+}
+
+.login-modal {
+  width: min(100%, 420px);
+  padding: 34px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-dark);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.28);
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.modal-close {
+  font-size: 30px;
+  color: var(--muted);
+}
+
+.login-modal h2 {
+  margin-bottom: 6px;
+  font-size: 30px;
+}
+
+.login-modal p {
+  color: var(--brand-dark);
+}
+
+.login-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.login-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.login-form input {
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(5, 31, 32, 0.18);
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--ink-dark);
+  caret-color: var(--ink-dark);
+  font-size: 15px;
+  font-weight: 750;
+  outline: none;
+}
+
+.login-form input::placeholder {
+  color: rgba(5, 31, 32, 0.45);
+}
+
+.login-form input:focus {
+  border-color: var(--brand-dark);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 0 0 4px rgba(35, 83, 71, 0.12);
+}
+
+.login-form button {
+  background: var(--bg);
+  color: var(--surface);
+  font-weight: 900;
+}
+
+.muted {
+  margin: 16px 0 0;
+  text-align: center;
+}
+
+.muted a {
+  color: var(--brand);
+}
+
+.has-modal {
+  overflow: hidden;
+}

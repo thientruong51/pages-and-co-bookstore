@@ -1,0 +1,404 @@
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 58px 26px;
+}
+
+.book-grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 48px 26px;
+}
+
+.book-grid--small {
+  grid-template-columns: repeat(3, minmax(0, 190px));
+  gap: 36px 22px;
+}
+
+.book-grid--small .book-card {
+  min-height: 318px;
+  padding-top: 48px;
+}
+
+.book-grid--small .book-card__stage,
+.book-grid--small .book-card--featured .book-card__stage {
+  width: min(64%, 122px);
+}
+
+.book-grid--small .book-card__body,
+.book-grid--small .book-card--featured .book-card__body {
+  min-height: 258px;
+  padding: 128px 16px 16px;
+  border-radius: 28px;
+}
+
+.book-grid--small .card-orb {
+  top: 34px;
+}
+
+.book-grid--small .card-depth {
+  top: 8px;
+}
+
+.book-grid--small .book-card__title {
+  font-size: 15px;
+}
+
+.book-grid--small .book-card p {
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.book-grid--small .mini-button {
+  margin-top: 12px;
+  padding-block: 9px;
+}
+
+.book-grid--four .book-card {
+  min-height: 398px;
+  padding-top: 78px;
+}
+
+.book-grid--four .book-card__stage {
+  width: min(66%, 148px);
+}
+
+.book-grid--four .book-card--featured .book-card__stage {
+  width: min(72%, 168px);
+}
+
+.book-grid--four .book-card__body {
+  min-height: 320px;
+  padding: 182px 18px 18px;
+}
+
+.book-grid--four .book-card--featured .book-card__body {
+  min-height: 334px;
+}
+
+.book-card {
+  position: relative;
+  min-width: 0;
+  min-height: 360px;
+  padding-top: 74px;
+}
+
+.book-card__stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 3;
+  width: min(72%, 168px);
+  transform: translateX(-50%);
+  perspective: 850px;
+  pointer-events: none;
+}
+
+.book-card__cover-link {
+  position: relative;
+  z-index: 3;
+  display: block;
+  pointer-events: auto;
+  transform: translateY(-4px) rotate(-4deg) rotateY(-9deg);
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease;
+  will-change: transform;
+}
+
+.book-card:hover .book-card__cover-link,
+.book-card:focus-within .book-card__cover-link {
+  transform: translateY(-16px) rotate(-7deg) rotateY(-12deg);
+}
+
+.book-card__cover-link::before {
+  content: "";
+  position: absolute;
+  inset: 3% auto 3% 0;
+  z-index: 4;
+  width: 16%;
+  border-radius: 14px 0 0 14px;
+  background: linear-gradient(90deg, rgba(5, 31, 32, 0.45), rgba(255, 255, 255, 0.12), transparent);
+  pointer-events: none;
+}
+
+.book-card__cover-link .book-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: linear-gradient(110deg, transparent 34%, rgba(255, 255, 255, 0.42), transparent 58%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-58%) rotate(8deg);
+}
+
+.book-card:hover .book-card__cover-link .book-cover::after,
+.book-card:focus-within .book-card__cover-link .book-cover::after {
+  animation: mirror-sweep 0.55s ease forwards;
+  opacity: 1;
+}
+
+.card-orb,
+.card-depth {
+  position: absolute;
+  left: 50%;
+  pointer-events: none;
+}
+
+.card-orb {
+  top: 48px;
+  width: 150%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(218, 241, 222, 0.34), rgba(142, 182, 155, 0.24) 36%, rgba(35, 83, 71, 0.08) 62%, transparent 72%);
+  opacity: 0.78;
+  transform: translateX(-50%);
+}
+
+.card-depth {
+  top: 12px;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 0.72;
+  border-radius: 18px;
+  background: rgba(5, 31, 32, 0.32);
+  transform: translateX(-44%) rotate(-4deg) translate(18px, 20px);
+  box-shadow: 18px 24px 34px rgba(0, 0, 0, 0.26);
+}
+
+.book-card__body {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: end;
+  min-height: 286px;
+  padding: 138px 20px 20px;
+  padding-top: 240px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.48), transparent 48%),
+    linear-gradient(180deg, rgba(218, 241, 222, 0.96), rgba(184, 221, 194, 0.88)),
+    #daf1de;
+  color: var(--ink-dark);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 18px 40px rgba(0, 0, 0, 0.24);
+  transform-origin: center bottom;
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.18s ease;
+  will-change: transform;
+}
+
+.book-card--featured .book-card__body {
+  min-height: 330px;
+}
+
+.book-card:hover .book-card__body,
+.book-card:focus-within .book-card__body {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(218, 241, 222, 0.18), transparent 46%),
+    linear-gradient(180deg, #0b7d4f, #163832 84%);
+  color: var(--surface);
+  border-color: rgba(218, 241, 222, 0.3);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.28),
+    0 0 24px rgba(142, 182, 155, 0.24);
+  transform: scale(1.025);
+}
+
+.book-card--featured {
+  min-height: 408px;
+}
+
+.book-card--featured .book-card__stage {
+  width: min(78%, 200px);
+}
+
+.book-card--featured .book-card__cover-link {
+  transform: translateY(-16px) rotate(-3deg) rotateY(-10deg);
+}
+
+.book-card--featured:hover .book-card__cover-link,
+.book-card--featured:focus-within .book-card__cover-link {
+  transform: translateY(-26px) rotate(-7deg) rotateY(-13deg);
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: calc(100% - 20px);
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-dark);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge--bestseller {
+  background: #daf1de;
+  color: #051f20;
+}
+
+.badge--editor-s-pick,
+.badge--editors-pick {
+  background: #8eb69b;
+  color: #051f20;
+}
+
+.badge--new {
+  background: #f2d36b;
+  color: #163832;
+}
+
+.badge--popular {
+  background: #235347;
+  color: #daf1de;
+  border: 1px solid rgba(218, 241, 222, 0.42);
+}
+
+.badge--staff-pick {
+  background: #0b2b26;
+  color: #daf1de;
+  border: 1px solid rgba(142, 182, 155, 0.7);
+}
+
+.badge--classic {
+  background: transparent;
+  color: #daf1de;
+  border: 1px solid rgba(218, 241, 222, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+.badge--award-winner {
+  background: linear-gradient(135deg, #daf1de, #8eb69b);
+  color: #051f20;
+}
+
+.book-card__title {
+  display: block;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.18;
+  color: inherit;
+  text-transform: uppercase;
+}
+
+.book-card p {
+  margin: 6px 0 14px;
+  color: rgba(5, 31, 32, 0.62);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.book-card:hover p,
+.book-card:focus-within p {
+  color: rgba(218, 241, 222, 0.72);
+}
+
+.book-card__meta {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.price {
+  color: inherit;
+  font-weight: 900;
+}
+
+.old-price {
+  color: rgba(5, 31, 32, 0.46);
+  text-decoration: line-through;
+}
+
+.book-card:hover .old-price,
+.book-card:focus-within .old-price {
+  color: rgba(218, 241, 222, 0.45);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  min-width: 48px;
+  min-height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: #051f20;
+  color: var(--surface);
+  box-shadow: 0 8px 16px rgba(5, 31, 32, 0.16);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.book-card:hover .rating,
+.book-card:focus-within .rating {
+  background: var(--surface);
+  color: var(--ink-dark);
+}
+
+.mini-button {
+  display: inline-flex;
+  justify-content: center;
+  width: min(100%, 140px);
+  justify-self: center;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #0b7d4f;
+  color: var(--surface);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  box-shadow: 0 10px 20px rgba(5, 31, 32, 0.22);
+}
+
+.book-card:hover .mini-button,
+.book-card:focus-within .mini-button {
+  background: var(--surface);
+  color: var(--ink-dark);
+}
+
+.book-card .book-cover {
+  box-shadow:
+    12px 15px 0 rgba(5, 31, 32, 0.24),
+    18px 24px 24px rgba(0, 0, 0, 0.26);
+}
+
+@keyframes mirror-sweep {
+  from {
+    transform: translateX(-58%) rotate(8deg);
+  }
+
+  to {
+    transform: translateX(58%) rotate(8deg);
+  }
+}

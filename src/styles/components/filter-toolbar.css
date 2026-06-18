@@ -1,0 +1,94 @@
+.catalog-toolbar {
+  position: sticky;
+  top: 96px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 34px 0 46px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  background: rgba(11, 43, 38, 0.82);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(16px);
+}
+
+.filter-panel {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  gap: 12px;
+  min-width: 0;
+}
+
+.filter-label {
+  padding-left: 12px;
+  color: var(--surface-strong);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.filter-chips {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.filter-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-chips button {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 15px;
+  color: rgba(218, 241, 222, 0.74);
+}
+
+.filter-chips .is-active {
+  border-color: var(--surface);
+  background: var(--surface);
+  color: var(--ink-dark);
+  box-shadow: var(--glow);
+}
+
+.sort-control {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 12px;
+  color: rgba(218, 241, 222, 0.7);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.sort-control select {
+  min-width: 158px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(218, 241, 222, 0.2);
+  border-radius: 999px;
+  background: #163832;
+  color: var(--surface);
+  color-scheme: dark;
+}
+
+.sort-control option {
+  background: #0b2b26;
+  color: var(--surface);
+}
+
+.sort-control option:checked {
+  background: #235347;
+  color: var(--surface);
+}
